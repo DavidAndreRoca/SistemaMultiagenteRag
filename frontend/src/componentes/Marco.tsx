@@ -11,6 +11,13 @@ import { Logo } from "./Logo";
 
 export const NOMBRE_SISTEMA = "Asistencia para artículos científicos";
 
+const CAPACIDADES = [
+  "Busca evidencia en las fuentes de su tema",
+  "Verifica sus referencias en las bases bibliográficas",
+  "Revisa la estructura, la metodología y la redacción",
+  "Prepara el plan de tarea de cada hito",
+];
+
 export function Marco({
   titulo,
   children,
@@ -64,15 +71,27 @@ export function Marco({
       {variante === "acceso" ? (
         <main id="contenido" className="contenido contenido--acceso">
           <div className="acceso">
-            <div className="acceso__presentacion">
+            <section className="acceso__presentacion" aria-label="Sobre el sistema">
               <Logo tamano={56} />
               <p className="acceso__nombre">{NOMBRE_SISTEMA}</p>
-              <p className="acceso__descripcion">
-                Asistente para estudiantes que redactan artículos científicos empíricos: busca
-                evidencia en las fuentes de su tema y verifica sus referencias, sin escribir por
-                usted.
+              <p className="acceso__institucion">
+                Universidad Tecnológica del Perú, Ica · Taller de Investigación
               </p>
-            </div>
+              <p className="acceso__descripcion">
+                Un equipo de agentes que acompaña al estudiante mientras redacta su artículo
+                científico empírico. Revisa y sugiere con las guías del programa y las fuentes de su
+                tema, sin escribir por usted.
+              </p>
+              <ul className="acceso__capacidades">
+                {CAPACIDADES.map((capacidad) => (
+                  <li key={capacidad}>{capacidad}</li>
+                ))}
+              </ul>
+              <p className="acceso__principio">
+                Cada sugerencia cita su fuente. Las referencias las arma el sistema desde los
+                registros bibliográficos, nunca un modelo de lenguaje.
+              </p>
+            </section>
             <div className="tarjeta acceso__tarjeta">
               {titular}
               {children}

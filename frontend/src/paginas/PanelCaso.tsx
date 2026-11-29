@@ -306,7 +306,10 @@ function ListaDeSolicitudes({ solicitudes }: { solicitudes: SolicitudResumen[] }
         declaración de herramientas.
       </p>
       {solicitudes.length === 0 ? (
-        <p className="vacio">Todavía no hizo ninguna solicitud.</p>
+        <p className="vacio">
+          Todavía no hizo ninguna solicitud. Cargue su borrador y elija una de las acciones de «Qué
+          puede pedir».
+        </p>
       ) : (
         <table className="tabla">
           <caption className="oculto">Sus solicitudes, de la más reciente a la más antigua</caption>

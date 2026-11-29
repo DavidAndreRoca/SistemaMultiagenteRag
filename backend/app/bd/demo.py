@@ -5,6 +5,10 @@ tema ``TEMA-1-IA-EDUCACION`` (el del corpus provisional), con norma IEEE. En cad
 asigna contraseñas nuevas a las dos cuentas, ya cambiadas (no piden el cambio al entrar), y
 las escribe solo en el archivo indicado, que debe quedar fuera de Git (``datos/`` lo está).
 No las imprime. Todo es ficticio; se niega a ejecutarse en producción.
+
+Con ``--nuevo`` crea además el siguiente caso libre (``DEMO-02``, ``DEMO-03``...) y da su
+cuenta en lugar de la de ``DEMO-01``: cada presentación empieza con un caso limpio (sin
+versiones, solicitudes ni fuentes aportadas) sin borrar nada de las anteriores.
 """
 
 from __future__ import annotations
@@ -28,7 +32,7 @@ CASO = "DEMO-01"
 TEMA = "TEMA-1-IA-EDUCACION"
 
 
-async def preparar(unidad: UnidadDeTrabajo) -> dict[str, str]:
+async def preparar(unidad: UnidadDeTrabajo, nuevo: bool = False) -> dict[str, str]:
     """Crea lo que falte y devuelve las contraseñas nuevas por cuenta."""
     await crear_cuenta_investigador(unidad, INVESTIGADOR)
     investigador = await unidad.autenticacion.cuenta_por_codigo(INVESTIGADOR)
@@ -36,10 +40,16 @@ async def preparar(unidad: UnidadDeTrabajo) -> dict[str, str]:
     contexto = ContextoAcceso(cuenta_id=investigador.id, rol=Rol.INVESTIGADOR, caso_id=None)
     if await unidad.colecciones_investigador.cientifica_por_tema(contexto, TEMA) is None:
         raise SystemExit(f"no existe la colección científica de {TEMA}: cargue el corpus primero")
-    if await unidad.casos_investigador.por_codigo(contexto, CASO) is None:
-        await servicio.crear_caso(unidad, contexto, CASO, TipoAutoria.INDIVIDUAL, TEMA)
+    caso = CASO
+    if nuevo:
+        numero = 2
+        while await unidad.casos_investigador.por_codigo(contexto, f"DEMO-{numero:02d}"):
+            numero += 1
+        caso = f"DEMO-{numero:02d}"
+    if await unidad.casos_investigador.por_codigo(contexto, caso) is None:
+        await servicio.crear_caso(unidad, contexto, caso, TipoAutoria.INDIVIDUAL, TEMA)
     sufijos = servicio.SUFIJOS_CUENTA[TipoAutoria.INDIVIDUAL]
-    cuentas = [INVESTIGADOR, *(f"{CASO}-{sufijo}" for sufijo in sufijos)]
+    cuentas = [INVESTIGADOR, *(f"{caso}-{sufijo}" for sufijo in sufijos)]
     contrasenas: dict[str, str] = {}
     for codigo in cuentas:
         cuenta = await unidad.autenticacion.cuenta_por_codigo(codigo)
@@ -54,7 +64,7 @@ async def preparar(unidad: UnidadDeTrabajo) -> dict[str, str]:
     return contrasenas
 
 
-async def _ejecutar() -> dict[str, str] | None:
+async def _ejecutar(nuevo: bool) -> dict[str, str] | None:
     ajustes = cargar_ajustes()
     if ajustes.es_produccion:
         print("ERROR: los datos de demostración no se cargan en producción.", file=sys.stderr)
@@ -62,7 +72,7 @@ async def _ejecutar() -> dict[str, str] | None:
     motor = crear_motor(ajustes)
     try:
         async with crear_fabrica_sesiones(motor)() as sesion:
-            return await preparar(UnidadDeTrabajo(sesion))
+            return await preparar(UnidadDeTrabajo(sesion), nuevo)
     finally:
         await motor.dispose()
 
@@ -77,9 +87,12 @@ def escribir(destino: Path, contrasenas: dict[str, str]) -> None:
 def principal() -> int:
     argumentos = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     argumentos.add_argument("--credenciales", type=Path, required=True)
+    argumentos.add_argument(
+        "--nuevo", action="store_true", help="Crear el siguiente caso libre DEMO-NN"
+    )
     leidos = argumentos.parse_args()
     try:
-        contrasenas = asyncio.run(_ejecutar())
+        contrasenas = asyncio.run(_ejecutar(leidos.nuevo))
     except ErrorConfiguracion as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
