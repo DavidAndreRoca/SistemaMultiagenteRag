@@ -92,3 +92,11 @@ def test_comprobacion_5_rechaza_citas_de_fuentes_sin_acceso_abierto() -> None:
         "cita a una fuente sin acceso abierto comprobado: F2",
         "cita a una fuente sin acceso abierto comprobado: F3",
     ]
+
+
+def test_un_pedido_corto_de_redactar_se_explica_como_fuera_de_alcance() -> None:
+    from app.administracion.parametros import parametros_iniciales
+    from app.agentes.validacion_consulta import MotivoRechazo, por_reglas
+
+    rechazo = por_reglas("redacta mi introducción", parametros_iniciales())
+    assert rechazo is not None and rechazo.motivo is MotivoRechazo.FUERA_DE_ALCANCE

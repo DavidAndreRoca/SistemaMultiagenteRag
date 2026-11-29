@@ -784,3 +784,72 @@ a:hover {
 .historial__clase {
   font-weight: 600;
 }
+
+/* Identidad en el inicio de sesión y estados vacíos (cierre para la presentación) */
+@media (min-width: 56rem) {
+  .acceso {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: stretch;
+    width: min(100%, 60rem);
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--radio-grande);
+    background: var(--superficie);
+    box-shadow: 0 8px 24px rgb(16 24 40 / 12%);
+  }
+  .acceso__presentacion {
+    justify-items: start;
+    align-content: center;
+    padding: 2.5rem;
+    text-align: start;
+    color: var(--sobre-primario);
+    background: linear-gradient(160deg, var(--primario) 0%, var(--primario-oscuro) 100%);
+  }
+  .acceso__presentacion .acceso__nombre,
+  .acceso__presentacion .acceso__descripcion,
+  .acceso__presentacion .acceso__institucion,
+  .acceso__presentacion .acceso__principio {
+    color: var(--sobre-primario);
+  }
+  .acceso__tarjeta {
+    display: grid;
+    align-content: center;
+    background: var(--superficie);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+.acceso__institucion {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--acento);
+}
+.acceso__capacidades {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+.acceso__capacidades li::before {
+  content: "✓";
+  display: inline-block;
+  width: 1.25rem;
+  font-weight: 700;
+}
+.acceso__principio {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
+}
+.vacio {
+  border: 1px dashed var(--borde);
+}
+.vacio::before {
+  content: "○";
+  margin-inline-end: 0.5rem;
+  color: var(--texto-suave);
+}

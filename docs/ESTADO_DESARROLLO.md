@@ -2185,7 +2185,7 @@ Rama `t33-historial-panel`. Decisión: `docs/decisiones/T33-historial-y-panel.md
   - 4 de integración: CP-20 con dos casos, filtros, resumen y etiquetas del panel. CP-14 también comprueba los datos de la cita de una fuente aportada;
   - 3 de la interfaz;
   - extremo a extremo con la accesibilidad del historial y el historial vacío del caso B;
-  - backend 956, frontend 50 y extremo a extremo 12 de 12.
+  - backend 956, frontend 47 y extremo a extremo 12 de 12.
 - **Prototipo (DEMO-01, datos reales del desarrollo):**
   - el historial muestra la trayectoria de los dos días;
   - el resumen se descargó con 24 solicitudes, el modelo usado (gpt-oss-120b de Groq) y las decisiones vigentes;
@@ -2195,3 +2195,15 @@ Rama `t33-historial-panel`. Decisión: `docs/decisiones/T33-historial-y-panel.md
   - los ejemplos de la guía;
   - las fechas del filtro como texto AAAA-MM-DD;
   - incluir en el historial las solicitudes no admitidas.
+
+**Integración de T33:** solicitud de cambio DavidAndreRoca/SistemaMultiagenteRag#29, CI verde (ejecución 46075695085, 9 de 9 trabajos; la primera ejecución falló solo por el formato de la prueba de extremo a extremo, corregido en un segundo commit), integrada en `main`.
+
+## 35. Cierre para la presentación al docente (28 de noviembre de 2026)
+
+Pedido del equipo: dejar `main` funcional y demostrable, sin revisiones humanas pendientes.
+
+- **T34 (calibración de la recuperación) cancelada y pospuesta:** se descartaron el comando de barrido, los conjuntos borrador de guías y de abstención, las copias temporales de la base por ventana y la rama `t34-calibracion-recuperacion`. Quedan vigentes los parámetros de T16 (k 30, 20 candidatos, 8 fragmentos, N 2, tau 0,5). Una medición preliminar con la ventana vigente no mostró mejoras relevantes (precisión estricta de 0,652 a 0,659 con k 20). Queda para después de la presentación, con la revisión del equipo.
+- **Desviación respecto de la Fase 1, punto 17 (LangSmith):** las trazas en la nube quedan pospuestas. La configuración no arranca si se activan (`LANGSMITH_TRACING` o `LANGCHAIN_TRACING_V2`). El seguimiento usa el registro JSON y los eventos técnicos propios (T28 a T30).
+- **Alcance pedido (1 a 4):** ya estaba en `main` (T22 a T33): historial, agentes con guías, orquestador, verificación, decisiones y aportes. Corrección: «redacta mi introducción» se rechazaba por corta; ahora se explica como fuera de alcance (la regla va antes que la longitud).
+- **Mejora visual (5):** inicio de sesión con la identidad del sistema (institución, qué hace, principio de citas) en dos columnas, y estados vacíos con borde y llamada a la acción. Mismos tokens de color y contraste AA.
+- **Recorrido (6):** `scripts\prototipo.ps1` en una orden: abre Docker Desktop si hace falta y crea un caso limpio por presentación (`python -m app.bd.demo --nuevo`: DEMO-02, DEMO-03…; `-MismoCaso` reutiliza DEMO-01). Guion de 5 minutos reescrito (`docs/demo/guion-prototipo.md`) y limitaciones en lenguaje sencillo (`docs/demo/limitaciones.md`). Probado de punta a punta con DEMO-03: carga, rechazo de «redacta mi introducción», abstención y opción de aportar. Datos y textos provisionales, sin revisión humana.

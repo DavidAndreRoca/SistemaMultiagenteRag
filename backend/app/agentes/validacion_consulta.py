@@ -123,12 +123,14 @@ def por_reglas(consulta: str, parametros: ParametrosFuncionales) -> Rechazo | No
     texto = consulta.strip()
     if len(texto) > parametros.consulta_max_caracteres:
         return _rechazo(MotivoRechazo.MUY_LARGA)
+    normal = _normalizada(texto)
+    # Antes que la longitud: «redacta mi introducción» es corta, pero lo que hay que
+    # explicarle al estudiante es que el sistema no redacta.
+    if _FUERA.search(normal):
+        return _rechazo(MotivoRechazo.FUERA_DE_ALCANCE)
     palabras = re.findall(r"\w+", texto)
     if len(palabras) < parametros.consulta_min_palabras:
         return _rechazo(MotivoRechazo.MUY_CORTA)
-    normal = _normalizada(texto)
-    if _FUERA.search(normal):
-        return _rechazo(MotivoRechazo.FUERA_DE_ALCANCE)
     con_contenido = [
         p
         for p in re.findall(r"\w+", normal)
